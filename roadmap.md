@@ -1,0 +1,13 @@
+# Page updates
+- [x] Add the Christmas hardcover offer in Romanian, English, and Russian.
+- [x] Verify Christmas prices and desktop/mobile presentation.
+- [x] Replace Christmas payment reservation with email-only signup in all three languages.
+- [x] Prepare the physical-book interest CTA for a centralized Google Forms URL, with a disabled placeholder state and no internal email form.
+- [x] Verify the unavailable-for-order message and desktop/mobile behavior in all three languages.
+- [ ] Add the real public Google Forms URL and verify an actual submission; blocked until the form owner supplies the URL.
+- [x] Rename the brand to Povesti pentru copii (ppc) throughout the site.
+- [x] Remove em dashes from all three languages and refine the icons.
+- [x] Verify language switching and desktop/mobile presentation.
+- [x] Update MDL prices and package details in all three languages.
+- [x] Add the introductory offer using the existing design and story-page link.
+- [x] Verify pricing tests, language switching, and mobile/desktop layout.
