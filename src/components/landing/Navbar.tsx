@@ -28,7 +28,7 @@ export function Navbar() {
         </ul>
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher />
-          <Link to="/login" className="text-sm font-semibold text-foreground hover:text-primary">{t.nav.login}</Link>
+          {/* <Link to="/login" className="text-sm font-semibold text-foreground hover:text-primary">{t.nav.login}</Link> */}
           <Link to="/create" className="rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5">{t.nav.cta}</Link>
         </div>
         <div className="flex items-center gap-2 lg:hidden">
@@ -44,7 +44,7 @@ export function Navbar() {
             {links.map((l) => (
               <li key={l.href}><a href={`/${l.href}`} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 font-semibold text-foreground hover:bg-muted">{l.label}</a></li>
             ))}
-            <li><Link to="/login" className="block rounded-lg px-3 py-2.5 font-semibold text-foreground hover:bg-muted">{t.nav.login}</Link></li>
+            {/* <li><Link to="/login" className="block rounded-lg px-3 py-2.5 font-semibold text-foreground hover:bg-muted">{t.nav.login}</Link></li> */}
           </ul>
           <Link to="/create" className="mt-3 block rounded-full bg-primary px-5 py-3 text-center font-bold text-primary-foreground">{t.nav.cta}</Link>
         </div>
