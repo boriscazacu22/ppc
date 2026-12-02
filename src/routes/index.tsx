@@ -15,7 +15,7 @@ import { Footer } from "@/components/landing/Footer";
 import { ChristmasOffer } from "@/components/landing/ChristmasOffer";
 
 const TITLE = "Povesti pentru copii | Personalized Children's Stories";
-const DESC = "Create magical personalized children's stories featuring your child's name, personality, and favorite things. Beautiful illustrations, audio narration, and unforgettable adventures.";
+const DESC = "**Creează povești magice și personalizate pentru copii, în care fiecare copil devine eroul propriei aventuri!** Povești inspirate de numele, personalitatea și lucrurile preferate ale copilului, cu ilustrații fermecătoare, narațiune audio și aventuri de neuitat.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,6 +26,7 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "keywords", content: "povesti pentru copii, povesti personalizate, carti personalizate, cadouri pentru copii, carti pentru copii, povesti audio" },
     ],
   }),
   component: Index,
