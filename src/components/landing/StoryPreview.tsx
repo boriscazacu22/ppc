@@ -15,9 +15,9 @@ export function StoryPreview() {
         <img src={fox} alt={t.preview.alt} loading="lazy" width={1024} height={1024} className="aspect-square h-full w-full object-cover" />
         <div className="flex flex-col p-8 text-card-foreground md:p-12">
           <p className="text-xs font-bold uppercase tracking-widest text-primary">{t.preview.cover}</p>
-          <h3 className="mt-3 text-2xl font-semibold leading-snug md:text-3xl">{t.preview.bookTitle}</h3>
-          <p className="mt-8 flex-1 font-display text-xl leading-relaxed md:text-2xl" aria-live="polite">{t.preview.pages[page]}</p>
-          <div className="mt-8 flex items-center justify-between border-t border-border pt-5">
+          <h3 className="mt-3 text-xl font-semibold leading-snug md:text-2xl">{t.preview.bookTitle}</h3>
+          <p className="mt-7 flex-1 font-display text-md leading-relaxed md:text-md" aria-live="polite" dangerouslySetInnerHTML={{ __html: t.preview.pages[page] || '' }} />
+          <div className="mt-7 flex items-center justify-between border-t border-border pt-5">
             <button onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0} aria-label={t.preview.prev} className="rounded-full p-2 hover:bg-muted disabled:opacity-30"><ChevronLeft /></button>
             <span className="text-sm font-semibold text-muted-foreground">{t.preview.page} {page + 1} {t.preview.of} {total}</span>
             <button onClick={() => setPage((p) => Math.min(total - 1, p + 1))} disabled={page === total - 1} aria-label={t.preview.next} className="rounded-full p-2 hover:bg-muted disabled:opacity-30"><ChevronRight /></button>

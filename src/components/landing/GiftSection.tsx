@@ -19,7 +19,6 @@ export function GiftSection() {
           <p className="mt-6 text-sm font-bold uppercase tracking-wider text-primary">{t.gift.perfect}</p>
           <ul className="mt-3 flex flex-wrap gap-2">{t.gift.items.map((i) => <li key={i} className="rounded-full bg-card px-4 py-2 text-sm font-semibold text-foreground">{i}</li>)}</ul>
           <Link to="/create" className="mt-8 inline-block rounded-full bg-primary px-8 py-3.5 font-bold text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5">{t.gift.cta}</Link>
-          <p className="mt-4 text-sm italic text-muted-foreground">{t.gift.print}</p>
         </div>
       </div>
     </Section>

@@ -4,7 +4,7 @@ export const PHYSICAL_BOOK_GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/
 
 const GOOGLE_FORM_HOSTS = new Set(["docs.google.com", "forms.gle"]);
 
-export function getPhysicalBookFormUrl(value = PHYSICAL_BOOK_GOOGLE_FORM_URL): string | null {
+export function getChristmasInterestFormUrl(value = PHYSICAL_BOOK_GOOGLE_FORM_URL): string | null {
   try {
     const url = new URL(value.trim());
     if (url.protocol !== "https:" || !GOOGLE_FORM_HOSTS.has(url.hostname)) return null;

@@ -4,7 +4,6 @@ import { HeroSection } from "@/components/landing/HeroSection";
 import { EmotionalHook } from "@/components/landing/EmotionalHook";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { PersonalizationFeatures } from "@/components/landing/PersonalizationFeatures";
-import { StoryGoals } from "@/components/landing/StoryGoals";
 import { StoryPreview } from "@/components/landing/StoryPreview";
 import { AudioSection } from "@/components/landing/AudioSection";
 import { GiftSection } from "@/components/landing/GiftSection";
@@ -42,7 +41,6 @@ function Index() {
         <EmotionalHook />
         <HowItWorks />
         <PersonalizationFeatures />
-        <StoryGoals />
         <StoryPreview />
         <AudioSection />
         <GiftSection />
