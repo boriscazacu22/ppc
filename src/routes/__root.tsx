@@ -142,10 +142,8 @@ function RootShell({ children }: { children: ReactNode }) {
           <PostHogProvider
             apiKey={posthogToken}
             options={{
-              api_host: import.meta.env["VITE_PUBLIC_POSTHOG_HOST"] || undefined,
-              ui_host: import.meta.env["VITE_PUBLIC_POSTHOG_HOST"]?.includes("eu.")
-                ? "https://eu.posthog.com"
-                : "https://us.posthog.com",
+              api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST || undefined,
+              ui_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
               defaults: "2026-08-30",
               capture_exceptions: true,
               debug: import.meta.env.DEV,
