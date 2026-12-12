@@ -5,9 +5,11 @@ import { useI18n } from "@/i18n";
 import { Brand } from "./Brand";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useCapture } from "@/lib/analytics";
 
 export function Navbar() {
   const { t } = useI18n();
+  const capture = useCapture();
   const [open, setOpen] = useState(false);
   const links = [
     { href: "#how", label: t.nav.how },
@@ -29,7 +31,7 @@ export function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher />
           {/* <Link to="/login" className="text-sm font-semibold text-foreground hover:text-primary">{t.nav.login}</Link> */}
-          <Link to="/create" className="rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5">{t.nav.cta}</Link>
+          <Link to="/create" onClick={() => capture("create_story_cta_clicked", { location: "navbar_desktop" })} className="rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5">{t.nav.cta}</Link>
         </div>
         <div className="flex items-center gap-2 lg:hidden">
           <LanguageSwitcher />
@@ -46,7 +48,7 @@ export function Navbar() {
             ))}
             {/* <li><Link to="/login" className="block rounded-lg px-3 py-2.5 font-semibold text-foreground hover:bg-muted">{t.nav.login}</Link></li> */}
           </ul>
-          <Link to="/create" className="mt-3 block rounded-full bg-primary px-5 py-3 text-center font-bold text-primary-foreground">{t.nav.cta}</Link>
+          <Link to="/create" onClick={() => capture("create_story_cta_clicked", { location: "navbar_mobile" })} className="mt-3 block rounded-full bg-primary px-5 py-3 text-center font-bold text-primary-foreground">{t.nav.cta}</Link>
         </div>
       )}
     </header>

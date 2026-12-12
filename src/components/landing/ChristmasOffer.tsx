@@ -4,9 +4,11 @@ import { getChristmasInterestFormUrl } from "@/config/google-forms";
 import { CHRISTMAS_OFFER, formatPrice } from "@/config/pricing";
 import { useI18n } from "@/i18n";
 import christmasAdventure from "@/assets/christmas-adventure.jpg";
+import { useCapture } from "@/lib/analytics";
 
 export function ChristmasOffer() {
   const { t } = useI18n();
+  const capture = useCapture();
   const c = t.christmas;
   const formUrl = getChristmasInterestFormUrl();
 
@@ -31,7 +33,7 @@ export function ChristmasOffer() {
             <div className="mt-7">
               {formUrl ? (
                 <Button asChild className="h-auto min-h-14 w-full whitespace-normal rounded-lg bg-christmas-accent px-5 py-4 text-center font-bold text-christmas hover:bg-christmas-accent/90">
-                  <a href={formUrl} target="_blank" rel="noopener noreferrer" aria-describedby="christmas-form-status">
+                  <a href={formUrl} onClick={() => capture("christmas_interest_form_clicked")} target="_blank" rel="noopener noreferrer" aria-describedby="christmas-form-status">
                     <ExternalLink aria-hidden />
                     {c.cta}
                   </a>

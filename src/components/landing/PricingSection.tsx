@@ -4,10 +4,12 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n";
 import { PLANS, FIRST_OFFER, formatPrice } from "@/config/pricing";
 import { cn } from "@/lib/utils";
+import { useCapture } from "@/lib/analytics";
 import { Section, Heading } from "./Section";
 
 export function PricingSection() {
   const { t } = useI18n();
+  const capture = useCapture();
   return (
     <Section id="pricing" className="bg-secondary/40">
       <Heading>{t.pricing.title}</Heading>
@@ -32,7 +34,7 @@ export function PricingSection() {
               {t.offer.features.map((f) => <li key={f} className="flex gap-2.5 text-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />{f}</li>)}
             </ul>
             <Button asChild className="mt-7 h-auto min-h-12 whitespace-normal rounded-full px-6 py-3 text-center font-bold transition-transform hover:-translate-y-0.5">
-              <Link to="/create"><BookOpen aria-hidden />{t.offer.cta}</Link>
+              <Link to="/create" onClick={() => capture("create_story_cta_clicked", { location: "pricing_offer" })}><BookOpen aria-hidden />{t.offer.cta}</Link>
             </Button>
             <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">{t.offer.note}</p>
           </div>
@@ -51,7 +53,7 @@ export function PricingSection() {
                 {copy.features.map((f) => <li key={f} className="flex gap-2.5 text-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />{f}</li>)}
               </ul>
               <Button asChild variant={p.highlighted ? "default" : "secondary"} className="mt-8 h-auto min-h-12 whitespace-normal rounded-full px-6 py-3 text-center font-bold transition-transform hover:-translate-y-0.5">
-                <Link to="/create">{copy.cta}</Link>
+                <Link to="/create" onClick={() => capture("create_story_cta_clicked", { location: "pricing_plan", plan_id: p.id })}>{copy.cta}</Link>
               </Button>
             </div>
           );

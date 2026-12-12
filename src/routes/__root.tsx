@@ -9,10 +9,22 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { PostHogProvider, usePostHog } from "@posthog/react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { I18nProvider } from "../i18n";
+
+const rawPosthogToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
+const posthogToken =
+  typeof rawPosthogToken === "string" && rawPosthogToken.trim() ? rawPosthogToken.trim() : undefined;
+
+// Only emit the browser console error on the client in development when the token is unconfigured.
+if (typeof window !== "undefined" && !posthogToken && import.meta.env.DEV) {
+  console.error(
+    "VITE_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once VITE_PUBLIC_POSTHOG_PROJECT_TOKEN is configured",
+  );
+}
 
 function NotFoundComponent() {
   return (
@@ -39,9 +51,19 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const posthog = usePostHog();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+    // The router catches route errors before window.onerror, so report them to PostHog here.
+    if (posthogToken) {
+      posthog.captureException(error, { boundary: "tanstack_root_error_component" });
+      // Log only the error type, never the message or stack, which may contain user data.
+      posthog.logger.error("route error boundary rendered", {
+        boundary: "tanstack_root_error_component",
+        error_name: error.name,
+      });
+    }
+  }, [error, posthog]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -115,7 +137,32 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        {/* Skip PostHogProvider when the project token is missing instead of passing an empty apiKey. */}
+        {posthogToken ? (
+          <PostHogProvider
+            apiKey={posthogToken}
+            options={{
+              api_host: import.meta.env["VITE_PUBLIC_POSTHOG_HOST"] || undefined,
+              ui_host: import.meta.env["VITE_PUBLIC_POSTHOG_HOST"]?.includes("eu.")
+                ? "https://eu.posthog.com"
+                : "https://us.posthog.com",
+              defaults: "2026-08-30",
+              capture_exceptions: true,
+              debug: import.meta.env.DEV,
+              logs: {
+                serviceName: "ppc-landing-web",
+                environment: import.meta.env.MODE,
+              },
+              loaded: (ph) => {
+                ph.logger.info("landing app loaded");
+              },
+            }}
+          >
+            {children}
+          </PostHogProvider>
+        ) : (
+          children
+        )}
         <Scripts />
       </body>
     </html>
