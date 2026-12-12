@@ -153,6 +153,7 @@ function RootShell({ children }: { children: ReactNode }) {
               },
               loaded: (ph) => {
                 ph.logger.info("landing app loaded");
+                console.log('init');
               },
             }}
           >

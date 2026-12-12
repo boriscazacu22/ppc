@@ -5,9 +5,7 @@ let hasWarnedMissingToken = false;
 
 // Server-side PostHog singleton. Returns null when the project token is not configured.
 export function getPostHogClient(): PostHog | null {
-  const rawToken =
-    process.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN ??
-    import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
+  const rawToken = process.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN ?? import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
   const token = typeof rawToken === "string" && rawToken.trim() ? rawToken.trim() : undefined;
 
   // Return null when the project token is missing instead of constructing a client with an empty key.
@@ -27,10 +25,7 @@ export function getPostHogClient(): PostHog | null {
 
   if (!posthogClient) {
     posthogClient = new PostHog(token, {
-      host:
-        process.env.VITE_PUBLIC_POSTHOG_HOST ||
-        import.meta.env.VITE_PUBLIC_POSTHOG_HOST ||
-        undefined,
+      host: process.env.VITE_PUBLIC_POSTHOG_HOST || import.meta.env.VITE_PUBLIC_POSTHOG_HOST || undefined,
       flushAt: 1,
       flushInterval: 0,
       requestTimeout: 2000,
